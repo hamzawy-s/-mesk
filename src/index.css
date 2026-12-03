@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Mesk Palette */
+  --mesk-burgundy: #581526;
+  --mesk-deep-wine: #3E1020;
+  --mesk-ivory: #F6EBDD;
+  --mesk-cream: #FFF9F1;
+
+  /* Architectural Palette */
+  --mesk-sandstone: #D9AD7C;
+  --mesk-antique-gold: #B68B56;
+  --mesk-andalusian-blue: #234A78;
+  --mesk-turquoise: #397F83;
+  --mesk-deep-teal: #244D52;
+
+  /* Crystal Glass Line Palette */
+  --mesk-crystal-ice: #DDF5FA;
+  --mesk-crystal-aqua: #BDEAF2;
+  --mesk-crystal-blue: #9DD6E8;
+  --mesk-crystal-white: #FFFFFF;
+  --mesk-crystal-cyan: #C8EEF5;
+  --mesk-crystal-glow: rgba(135, 210, 235, 0.18);
+
+  /* Secondary Accents */
+  --mesk-dusty-rose: #E9C9BD;
+  --mesk-terracotta: #B85C55;
+
+  /* Semantic Surfaces & Ink */
+  --mesk-ink: #2A0D16;
+  --mesk-ink-muted: #6C4B55;
+  --mesk-border: rgba(182, 139, 86, 0.28);
+
+  /* Typography */
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    background-color: var(--mesk-ivory);
+    color: var(--mesk-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mesk-ivory);
+    color: var(--mesk-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle Alhambra Carved Plaster & Sandstone Texture */
+.mesk-plaster-bg {
+  background-color: var(--mesk-ivory);
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(217, 173, 124, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(88, 21, 38, 0.04) 0%, transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(182, 139, 86, 0.03) 0px,
+      rgba(182, 139, 86, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Ultra-Thin Translucent Crystal Glass Divider Line */
+@keyframes mesk-crystal-sheen {
+  0%, 15% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.42;
+  }
+  70% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+.mesk-crystal-glass-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: none;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(157, 214, 232, 0.35) 12%,
+    rgba(200, 238, 245, 0.68) 24%,
+    rgba(221, 245, 250, 0.85) 38%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(189, 234, 242, 0.78) 66%,
+    rgba(200, 238, 245, 0.58) 80%,
+    rgba(157, 214, 232, 0.35) 90%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 4px rgba(135, 210, 235, 0.18),
+    0 1px 4px rgba(157, 214, 232, 0.14);
+}
+
+/* Top White Glass Specular Bevel */
+.mesk-crystal-glass-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(221, 245, 250, 0.32) 55%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+/* Subtle Slow-Moving White Light Reflection */
+.mesk-crystal-glass-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(221, 245, 250, 0.18) 70%,
+    transparent 100%
+  );
+  animation: mesk-crystal-sheen 8.5s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .mesk-crystal-glass-line {
+    height: 2px;
+    box-shadow: 0 0 3px rgba(135, 210, 235, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesk-crystal-glass-line::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Controlled Frosted Ivory Glassmorphism */
+.mesk-glass {
+  background: rgba(255, 249, 241, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 173, 124, 0.35);
+}
+
+.mesk-glass-dark {
+  background: rgba(62, 16, 32, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 173, 124, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

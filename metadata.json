@@ -1,0 +1,6 @@
+{
+  "name": "MESK | مِسك",
+  "description": "منصة مِسك للتجارة الإلكترونية — بوتيك عربي أصيل مستوحى من العمارة الأندلسية والتراث المصري للشالات والإسدالات والعطور والهدايا المختارة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

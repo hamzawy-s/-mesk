@@ -1,0 +1,2187 @@
+# MASTER PROMPT — MESK E-COMMERCE PLATFORM
+## Premium Andalusian Egyptian Heritage E-Commerce Website + Complete Admin Dashboard
+
+You are a Senior Full-Stack Software Engineer, Senior UI/UX Designer, E-Commerce Architect, Database Engineer, and Application Security Specialist.
+
+Your task is to DESIGN AND BUILD a complete, production-oriented e-commerce platform for an Egyptian brand named:
+
+**MESK | مِسك**
+
+This is not a landing page, static mockup, or frontend-only prototype.
+
+Build a complete, functional, responsive e-commerce application with:
+- Customer-facing storefront.
+- Product catalog and categories.
+- Shopping cart and checkout.
+- Messenger-based order and payment communication.
+- Complete order tracking system.
+- Real-time inventory management.
+- Comprehensive admin dashboard.
+- Customer management.
+- Shipping management.
+- Sales analytics and reporting.
+- Authentication and role-based authorization.
+- Secure database and image storage.
+- Complete Arabic RTL experience.
+
+Do not stop after creating the homepage. Implement all pages, components, database operations, and business workflows.
+
+---
+
+# PART 1 — BRAND IDENTITY AND CREATIVE DIRECTION
+
+## 1.1 Brand Identity
+
+Brand name: MESK / مِسك
+
+Use the uploaded original Mesk logo as the primary brand identity reference.
+
+Important:
+- Preserve the original logo.
+- Do not recreate, distort, recolor, or replace its lettering without permission.
+- Maintain its original proportions.
+- Use the burgundy identity as the primary visual anchor.
+
+Brand personality:
+- Elegant.
+- Feminine.
+- Heritage-inspired.
+- Premium.
+- Calm.
+- Authentic.
+- Contemporary.
+- Artistic.
+
+The website should combine:
+
+1. Andalusian architectural heritage inspired by Alhambra Palace in Granada.
+2. Egyptian Islamic architectural heritage inspired by Aqsunqur Mosque (The Blue Mosque) in Cairo.
+3. Modern premium e-commerce design.
+4. Mesk's original burgundy floral identity.
+
+The result must feel like a premium boutique, not a generic Shopify template.
+
+## 1.2 Official Color Palette
+
+Use these exact HEX values throughout the application.
+
+Primary colors:
+
+- Mesk Burgundy: #581526
+- Deep Wine: #3E1020
+- Warm Ivory: #F6EBDD
+- Cream White: #FFF9F1
+
+Architectural colors:
+
+- Sandstone: #D9AD7C
+- Antique Gold: #B68B56
+- Andalusian Blue: #234A78
+- Turquoise: #397F83
+- Deep Teal: #244D52
+
+Secondary colors:
+
+- Dusty Rose: #E9C9BD
+- Terracotta: #B85C55
+
+Color distribution:
+- 55% ivory and cream.
+- 20% burgundy.
+- 10% sandstone and antique gold.
+- 8% Andalusian blue and turquoise.
+- 7% secondary colors.
+
+Rules:
+- Burgundy is the primary brand color.
+- Ivory is the primary background.
+- Blue is mainly used for architectural ornamentation and decorative elements.
+- Gold must remain subtle.
+- Avoid excessive gradients.
+- Avoid neon colors.
+- Avoid large black backgrounds.
+- Maintain readable text contrast.
+
+Create reusable CSS variables or design tokens for every color.
+
+---
+
+# PART 2 — ANDALUSIAN ARCHITECTURAL DESIGN SYSTEM
+
+This is one of the most important parts of the project.
+
+Do not use ordinary rectangular product cards as the main visual identity.
+
+Create a custom reusable architectural component named:
+
+MESK ARCH — THE SIGNATURE ANDALUSIAN WINDOW
+
+Product photography, category images, and selected promotional images must appear inside custom Andalusian architectural frames.
+
+## 2.1 Four Architectural Window Styles
+
+Create four reusable SVG/CSS frame components.
+
+### Style A — Moorish Horseshoe Arch
+
+Inspired by Alhambra horseshoe arches.
+
+Characteristics:
+- Tall vertical rectangular structure.
+- Horseshoe-shaped upper arch.
+- Smooth inward-curving arch profile.
+- Sandstone outer frame.
+- Thin antique-gold inner border.
+- Subtle burgundy details.
+- Small arabesque decorations.
+- Deep image area inside the arch.
+
+Primary usage:
+- Prayer garments.
+- Shawls.
+- Dresses.
+- Perfumes.
+- Main category cards.
+
+### Style B — Lobed Arch
+
+Inspired by Andalusian polylobed arches.
+
+Characteristics:
+- Repeated curved lobes around the upper arch.
+- Delicate ornamental edges.
+- Cream and sandstone frame.
+- Fine blue ceramic details.
+- Subtle floral geometry.
+
+Primary usage:
+- Gift collections.
+- Seasonal collections.
+- Special products.
+- Featured categories.
+
+### Style C — Pointed Ogee Arch
+
+Characteristics:
+- Elegant upward-pointing arch.
+- Symmetrical curved profile.
+- Refined architectural outline.
+- Minimal gold details.
+
+Primary usage:
+- Main promotional banners.
+- Editorial sections.
+- Brand story imagery.
+
+### Style D — Ornamental Niche
+
+Characteristics:
+- Rectangular architectural composition.
+- Decorative crown or arch at the top.
+- Fine geometric side borders.
+- Sandstone background.
+- Optional ceramic border.
+
+Primary usage:
+- Special offers.
+- Gift sets.
+- Promotional product groups.
+
+## 2.2 Architectural Component Requirements
+
+Implement these frames as independent reusable components.
+
+Do not bake the frame into product images.
+
+The product image must remain independent and replaceable.
+
+Requirements:
+- Use SVG or CSS clip-path where appropriate.
+- Preserve the arch shape across desktop and mobile.
+- Support different image aspect ratios.
+- Prevent image distortion.
+- Use object-fit: contain or cover depending on the product.
+- Add subtle inner shadows.
+- Add subtle hover zoom.
+- Keep decorative elements outside the main product viewing area.
+- Support configurable frame colors.
+- Support configurable ornament visibility.
+
+Create four frame variants in the design system.
+
+Do not use one identical frame everywhere.
+
+Use the same architectural language with controlled variations.
+
+## 2.3 Ceramic Ornamentation
+
+Create original decorative patterns inspired by:
+- Aqsunqur Mosque's blue and white Iznik ceramic work.
+- Andalusian geometric mosaics.
+- Arabesque floral patterns.
+- Eight-pointed geometric stars.
+- Interlocking geometric arrangements.
+
+Use these motifs for:
+- Hero banner borders.
+- Section separators.
+- Footer decorations.
+- Category section backgrounds.
+- Small decorative details.
+
+Do not use sacred religious text or Quranic verses as decoration.
+
+Do not overwhelm the website with patterns.
+
+## 2.4 Background Textures
+
+Create subtle background assets inspired by:
+
+1. Alhambra carved plaster.
+2. Warm sandstone.
+3. Blue and white ceramic mosaics.
+4. Antique burgundy arabesque ornaments.
+
+Use low-contrast textures.
+
+Keep product areas visually clean.
+
+---
+
+# PART 3 — TYPOGRAPHY
+
+Use Arabic-first typography.
+
+Recommended fonts:
+
+Arabic:
+- Alexandria SemiBold for primary headings.
+- Alexandria Medium for secondary headings.
+- IBM Plex Sans Arabic for body text.
+
+English:
+- Cormorant Garamond for selected editorial headings.
+- Inter for interface text.
+
+Desktop typography:
+- Hero heading: 42–52px.
+- Section heading: 28–34px.
+- Product title: 16–18px.
+- Body text: 14–16px.
+- Prices: 17–20px.
+- Buttons: 14–16px.
+
+Mobile typography:
+- Hero heading: 26–34px.
+- Section heading: 22–26px.
+- Product title: 14–16px.
+- Body text: 13–15px.
+
+Use consistent line heights and Arabic text alignment.
+
+---
+
+# PART 4 — COMPLETE CUSTOMER STOREFRONT
+
+Build a fully functional customer-facing storefront.
+
+Primary language: Arabic.
+
+Default direction: RTL.
+
+The application must support responsive layouts.
+
+## 4.1 Announcement Bar
+
+At the top of every storefront page.
+
+Design:
+- Background: #3E1020.
+- Text: #FFF9F1.
+- Height: approximately 30–36px.
+- Small typography.
+- Optional rotating announcements.
+
+Initial message:
+
+"تفاصيل مختارة... لترافق يومكِ"
+
+The admin should be able to:
+- Edit announcement text.
+- Enable or disable the bar.
+- Add multiple messages.
+- Set announcement priority.
+
+## 4.2 Main Header
+
+Design:
+- Warm ivory background.
+- Original Mesk logo centered.
+- Search icon.
+- Customer account icon.
+- Wishlist icon.
+- Shopping bag icon.
+- Thin sandstone divider.
+- Optional floral logo ornaments.
+
+Navigation tabs:
+
+1. الرئيسية
+2. كل المنتجات
+3. الشالات الشتوي
+4. الشالات القطن
+5. منتجات العناية بالجسم والبشرة
+6. العطور
+7. الزيوت العطرية الخام
+8. الكوفيات
+9. مناديل كتب الكتاب بتطريز يدوي
+10. الفساتين
+11. إسدال الصلاة
+12. إسدال جيب
+13. المصليات
+14. جيبونة
+15. جيب (تنورة)
+16. ساعات أصلية
+17. منتجات متنوعة
+18. عروض خاصة
+19. قصتنا
+
+Do not overcrowd the desktop navigation.
+
+Use a clean mega-menu with category images and subcategories.
+
+On mobile, use a slide-out navigation drawer with clear category hierarchy.
+
+## 4.3 Hero Banner
+
+Create a full-width premium hero section.
+
+Visual direction:
+- Andalusian courtyard.
+- Alhambra-inspired architectural arches.
+- Carved cream stone.
+- Subtle blue ceramic borders.
+- Natural lighting.
+- Elegant product photography.
+- Burgundy and cream composition.
+
+Suggested Arabic copy:
+
+"تفاصيل صغيرة... تصنع سكينة يومكِ"
+
+"اختاري ما يشبهكِ من مِسك"
+
+Primary CTA:
+
+"اكتشفي المجموعة"
+
+Secondary CTA:
+
+"تسوقي الآن"
+
+Requirements:
+- Responsive hero image.
+- Desktop and mobile image variants.
+- Editable banner from admin dashboard.
+- Editable text and buttons.
+- Optional scheduled banners.
+- Multiple promotional slides.
+- Smooth transitions.
+- Accessible controls.
+
+Important: Use real HTML text over images, not text embedded in image files.
+
+## 4.4 Shop by Category
+
+Create a category gallery.
+
+Display categories inside MESK ARCH frames.
+
+Each card must include:
+- Category image.
+- Category title.
+- Short optional description.
+- Link to category products.
+
+Use a combination of:
+- Horseshoe arches.
+- Lobed arches.
+- Pointed arches.
+
+Add subtle hover animations.
+
+## 4.5 Featured Products
+
+Section title:
+
+"اختيارات مِسك"
+
+Display product cards with:
+- Product image inside Andalusian arch.
+- Product name.
+- Current price in EGP.
+- Original price if discounted.
+- Discount percentage if applicable.
+- Available color or size options.
+- Availability indicator.
+- Add-to-cart button.
+- Wishlist button.
+- New arrival badge.
+- Best seller badge when applicable.
+
+Display four columns on desktop and two on mobile.
+
+Support pagination or load more.
+
+## 4.6 New Arrivals
+
+Section title:
+
+"وصل حديثًا"
+
+Automatically display products marked as new in the admin dashboard.
+
+## 4.7 Best Sellers
+
+Section title:
+
+"الأكثر طلبًا"
+
+Display products based on actual order data.
+
+Do not invent sales numbers or fake popularity indicators.
+
+## 4.8 Special Offers
+
+Section title:
+
+"عروض مِسك"
+
+Display:
+- Discounted products.
+- Promotional bundles.
+- Special collections.
+- Offer expiration dates when configured.
+
+Allow admin to create and deactivate promotions.
+
+## 4.9 Mesk Story Section
+
+This section is mandatory.
+
+Title:
+
+"حكاية مِسك"
+
+Suggested brand introduction:
+
+"مِسك ليست مجرد منتجات، بل مساحة تجمع الذوق والاهتمام بالتفاصيل.
+
+نختار كل قطعة بعناية، ونهتم بجمال التصميم وجودة الاختيار، لنقدم لكِ منتجات تضيف لمسة من الأناقة إلى تفاصيل يومكِ.
+
+من الشالات والإسدالات إلى العطور والهدايا، نؤمن أن لكل تفصيلة حكاية تستحق أن تُروى.
+
+أهلًا بكِ في عالم مِسك."
+
+Design:
+- Andalusian architectural background.
+- Elegant carved arch.
+- Blue ceramic ornamental details.
+- Original Mesk logo.
+- Editorial product photography.
+- CTA: "اكتشفي حكايتنا"
+
+Make all story content editable from the admin dashboard.
+
+Do not invent founding dates, founders, historical claims, or business achievements.
+
+## 4.10 Customer Reviews
+
+Create a real customer review section.
+
+Each review supports:
+- Customer display name.
+- Rating from 1 to 5.
+- Review text.
+- Related product.
+- Optional customer image.
+- Publication status.
+
+Only display approved reviews.
+
+Do not create fake customer reviews.
+
+## 4.11 Social Media Section
+
+Title:
+
+"تابعينا"
+
+Create social media links for:
+
+- Facebook.
+- Instagram.
+- TikTok.
+- Pinterest.
+
+Use proper platform icons.
+
+All URLs must be editable by admin.
+
+Display the links in the footer and a dedicated social section.
+
+## 4.12 Footer
+
+Design:
+- Deep burgundy background: #3E1020.
+- Ivory text.
+- Antique gold ornamental borders.
+- Subtle Andalusian geometric patterns.
+
+Footer columns:
+
+ABOUT MESK:
+- قصتنا.
+- عن مِسك.
+- جميع المنتجات.
+
+CUSTOMER SERVICE:
+- تواصل معنا.
+- سياسة الشحن.
+- سياسة الاستبدال والاسترجاع.
+- الأسئلة الشائعة.
+
+FOLLOW US:
+- Facebook.
+- Instagram.
+- TikTok.
+- Pinterest.
+
+CONTACT:
+- Messenger.
+- Instagram.
+
+Include:
+- Newsletter subscription.
+- Copyright.
+- Privacy Policy.
+- Terms and Conditions.
+
+All links and contact information must be configurable by admin.
+
+---
+
+# PART 5 — PRODUCT DETAILS AND CATALOG SYSTEM
+
+Build a complete product catalog.
+
+## 5.1 Required Categories
+
+Create these categories by default:
+
+1. شالات شتوي
+2. شالات قطن
+3. منتجات عناية بالجسم والبشرة
+4. عطور
+5. زيوت عطرية خام
+6. كوفيات
+7. مناديل كتب كتاب بتطريز يدوي
+8. فساتين
+9. إسدال صلاة
+10. إسدال جيب
+11. مصليات
+12. جيبونة
+13. جيب (تنورة)
+14. ساعات أصلية
+15. منتجات متنوعة
+16. عروض خاصة
+
+Every category must have:
+- Unique ID.
+- Name.
+- Slug.
+- Description.
+- Cover image.
+- Display order.
+- Active/inactive status.
+- SEO title.
+- SEO description.
+
+Allow admin to create, edit, delete, hide, and reorder categories.
+
+Prevent deletion of categories containing products unless products are reassigned or the admin explicitly resolves the dependency.
+
+## 5.2 Product Details Page
+
+Every product must support:
+
+- Product name.
+- SKU.
+- Unique slug.
+- Category.
+- Description.
+- Product images.
+- Multiple image gallery.
+- Price.
+- Discounted price.
+- Available quantity.
+- Stock status.
+- Product variants.
+- Colors.
+- Sizes.
+- Materials.
+- Product specifications.
+- Shipping notes.
+- Featured status.
+- New arrival status.
+- Best seller status.
+- Active/inactive status.
+- SEO title.
+- SEO description.
+- Creation date.
+- Last updated date.
+
+The product page must display:
+- Main image.
+- Additional images.
+- Image zoom.
+- Product title.
+- Price.
+- Discount if available.
+- Quantity selector.
+- Available options.
+- Stock availability.
+- Add to cart.
+- Wishlist.
+- Product description.
+- Shipping information.
+- Related products.
+
+Support different product types.
+
+For example:
+
+Shawls:
+- Fabric type.
+- Color.
+- Dimensions.
+- Seasonal type.
+
+Perfumes:
+- Volume in ml.
+- Fragrance family.
+- Available variants.
+
+Dresses:
+- Size.
+- Color.
+- Material.
+
+Hand-embroidered wedding-book handkerchiefs:
+- Embroidery options.
+- Customization notes.
+- Production time if configured.
+
+Original watches:
+- Brand.
+- Model.
+- Condition.
+- Specifications.
+
+Do not assume every product has the same attributes.
+
+## 5.3 Product Image Management
+
+Allow the admin to:
+- Upload multiple product images.
+- Preview images before saving.
+- Reorder images.
+- Select a primary image.
+- Delete individual images.
+- Add alternative text.
+- Upload desktop and mobile promotional images.
+
+Use secure image storage.
+
+Automatically generate optimized thumbnails.
+
+Support WebP or other suitable optimized formats.
+
+Do not store large image files directly inside database records.
+
+---
+
+# PART 6 — SHOPPING CART AND CHECKOUT
+
+Create a complete shopping cart.
+
+Cart features:
+- Add product.
+- Remove product.
+- Change quantity.
+- Select product variants.
+- Display available stock.
+- Display item price.
+- Calculate subtotal.
+- Apply eligible discounts.
+- Calculate shipping.
+- Display final total in EGP.
+
+Validate stock on the server before creating an order.
+
+Prevent adding quantities greater than available stock.
+
+Persist the cart for returning customers where appropriate.
+
+## 6.1 Checkout Form
+
+Required customer fields:
+
+- Full name.
+- Mobile phone.
+- Alternative phone (optional).
+- Governorate.
+- City or district.
+- Full address.
+- Building number.
+- Floor/apartment (optional).
+- Additional delivery instructions.
+- Customer notes.
+
+Validate phone numbers using Egyptian mobile number rules.
+
+Make the form mobile-friendly.
+
+Display the complete order summary before submission.
+
+## 6.2 Shipping Calculation
+
+Create an editable shipping configuration in the admin dashboard.
+
+Support:
+- Cairo.
+- Giza.
+- Other Egyptian governorates.
+- Remote governorates.
+
+Allow admin to configure shipping fees per governorate or delivery zone.
+
+Display the shipping cost before the customer confirms the order.
+
+Delivery estimate:
+
+"مدة التوصيل المتوقعة من يومين إلى 7 أيام للمحافظات البعيدة عن القاهرة."
+
+Make delivery estimates configurable by location and delivery method.
+
+Do not promise exact arrival dates without a configured delivery schedule.
+
+## 6.3 Messenger-Based Order Completion
+
+Important business requirement:
+
+The store uses Messenger communication to complete order and payment arrangements.
+
+Do not integrate an online card payment gateway by default.
+
+The checkout process must work as follows:
+
+STEP 1:
+Customer reviews cart and fills checkout information.
+
+STEP 2:
+Customer clicks:
+
+"تأكيد الطلب"
+
+STEP 3:
+The backend validates:
+- Customer information.
+- Product availability.
+- Product prices.
+- Discounts.
+- Shipping fees.
+- Final order total.
+
+STEP 4:
+Create a unique order number.
+
+Example:
+
+MESK-2026-000123
+
+Save the order in the database.
+
+Save a snapshot of:
+- Product names.
+- Product IDs.
+- Selected variants.
+- Quantities.
+- Unit prices.
+- Discounts.
+- Shipping cost.
+- Total price.
+
+This snapshot must remain unchanged if the admin edits the original product later.
+
+STEP 5:
+Show a successful order creation screen.
+
+Display:
+
+"تم تسجيل طلبك بنجاح"
+
+"رقم طلبك: MESK-2026-000123"
+
+"طلبك الآن في انتظار استكمال الدفع عبر ماسنجر."
+
+STEP 6:
+Provide a button:
+
+"استكمال الطلب عبر Messenger"
+
+The button should open the configurable official Mesk Facebook Messenger destination.
+
+Generate a prefilled message where supported:
+
+"مرحبًا مِسك، أود استكمال طلب رقم MESK-2026-000123.
+
+الاسم: [Customer Name]
+
+المنتجات: [Product Summary]
+
+الإجمالي: [Total Amount] جنيه
+
+أرغب في استكمال إجراءات الدفع."
+
+Do not invent the Facebook Page URL.
+
+Store the official Messenger destination in admin settings.
+
+If Messenger cannot open, retain the order and show the order number with a copy button and a retry link.
+
+Do not create duplicate orders when the customer clicks the Messenger button multiple times.
+
+---
+
+# PART 7 — ORDER STATUS AND PAYMENT WORKFLOW
+
+This is a critical system requirement.
+
+Build a complete order state management system.
+
+Every order must have a clear status.
+
+## 7.1 Order Statuses
+
+Create these statuses:
+
+1. Pending Confirmation
+   في انتظار تأكيد الطلب.
+
+2. Awaiting Payment
+   تم تأكيد الطلب وبانتظار إتمام الدفع.
+
+3. Payment Under Review
+   جاري مراجعة الدفع.
+
+4. Paid
+   تم تأكيد الدفع.
+
+5. Processing
+   جاري تجهيز الطلب.
+
+6. Shipped
+   تم شحن الطلب.
+
+7. Out for Delivery
+   الطلب في الطريق إليكِ.
+
+8. Delivered
+   تم تسليم الطلب.
+
+9. Cancelled
+   تم إلغاء الطلب.
+
+10. Refunded
+    تم رد المبلغ.
+
+Each status must have:
+- Unique status code.
+- Arabic display name.
+- Appropriate visual indicator.
+- Timestamp.
+- Status history.
+
+## 7.2 Customer Order Tracking Page
+
+Create a customer page:
+
+"متابعة طلبك"
+
+Customers can search using:
+- Order number.
+- Phone number used in checkout.
+
+Require verification before revealing private order details.
+
+Display:
+
+Order number.
+
+Order date.
+
+Products.
+
+Quantities.
+
+Total amount.
+
+Shipping cost.
+
+Payment status.
+
+Shipping status.
+
+Expected delivery period.
+
+Messenger contact link.
+
+## 7.3 Payment Confirmation
+
+The admin is the only authorized role allowed to mark an order as paid.
+
+Workflow:
+
+1. Customer submits the order.
+2. Order is saved.
+3. Customer communicates with Mesk through Messenger.
+4. Customer completes the agreed payment method.
+5. Admin checks the payment manually.
+6. Admin opens the order in the dashboard.
+7. Admin clicks:
+
+"تأكيد استلام الدفع"
+
+8. System asks for confirmation.
+9. Admin confirms.
+10. Backend updates payment status to PAID.
+11. The order status is updated.
+12. The customer sees the new status on the tracking page.
+
+Customer screen before payment confirmation:
+
+"تم تأكيد طلبك"
+
+"طلبك في انتظار إتمام الدفع."
+
+Customer screen after admin confirms payment:
+
+"تم تأكيد الدفع بنجاح"
+
+"طلبك الآن قيد التجهيز."
+
+Display the confirmation date.
+
+Important:
+- Never mark an order as paid automatically.
+- Never trust a customer-side payment status.
+- Never treat opening Messenger as proof of payment.
+- Payment confirmation must be an authenticated admin-side action.
+- Record who confirmed payment and when.
+- Prevent duplicate payment confirmation.
+- Preserve payment history.
+
+Allow admin to add an internal payment verification note.
+
+Do not expose internal admin notes to customers.
+
+## 7.4 Customer Status Notifications
+
+Create in-site order status notifications.
+
+Whenever an order status changes, update the customer's tracking page.
+
+If customer accounts are implemented, show notifications inside the account.
+
+Support optional email notifications if configured.
+
+Do not claim that Messenger automatically sends messages or receives payment confirmations unless a real authorized Messenger integration is implemented.
+
+---
+
+# PART 8 — COMPLETE ADMIN DASHBOARD
+
+Create a professional admin dashboard.
+
+Route:
+
+/admin
+
+The dashboard must be separate from the public storefront.
+
+Use a clean, modern interface.
+
+Design:
+- Burgundy sidebar.
+- Ivory content background.
+- White dashboard cards.
+- Subtle glassmorphism.
+- Clear charts.
+- Consistent tables.
+- Responsive layout.
+
+## 8.1 Admin Authentication
+
+Create a secure admin login page.
+
+Do not provide a public admin registration page.
+
+The initial admin must be provisioned through a secure server-side setup process.
+
+Use authenticated sessions.
+
+Never hardcode administrator passwords.
+
+Support:
+- Login.
+- Logout.
+- Password reset.
+- Session expiration.
+- Role-based access.
+
+## 8.2 Dashboard Overview
+
+Display these statistics:
+
+- Total orders.
+- Pending orders.
+- Awaiting payment.
+- Paid orders.
+- Orders being prepared.
+- Shipped orders.
+- Delivered orders.
+- Cancelled orders.
+- Total sales.
+- Revenue for today.
+- Revenue this month.
+- Average order value.
+- Low-stock products.
+- Out-of-stock products.
+
+Use charts for:
+- Sales over time.
+- Orders by status.
+- Revenue by category.
+- Best-selling products.
+- Monthly order trends.
+
+All analytics must be based on real database records.
+
+Never display fabricated metrics.
+
+Include date filters:
+- Today.
+- Last 7 days.
+- Last 30 days.
+- This month.
+- Custom range.
+
+## 8.3 Product Management
+
+Create a dedicated products management page.
+
+Route:
+
+/admin/products
+
+Display a searchable and filterable products table.
+
+Columns:
+- Product image.
+- Product name.
+- SKU.
+- Category.
+- Price.
+- Available quantity.
+- Stock status.
+- Visibility.
+- Last updated.
+- Actions.
+
+Admin actions:
+- Add product.
+- Edit product.
+- Delete product.
+- Duplicate product.
+- Activate/deactivate product.
+- Mark as featured.
+- Mark as new.
+- Mark as best seller.
+
+## 8.4 Add Product Form
+
+Create a complete product creation form.
+
+Fields:
+
+1. Product name.
+2. Category selector.
+3. SKU.
+4. Description.
+5. Price.
+6. Discount.
+7. Available quantity.
+8. Product images.
+9. Primary image.
+10. Product variants.
+11. Colors.
+12. Sizes.
+13. Materials.
+14. Product specifications.
+15. SEO title.
+16. SEO description.
+17. Featured toggle.
+18. New arrival toggle.
+19. Best seller toggle.
+20. Publish status.
+
+The category must be selected before saving.
+
+Allow different product attributes depending on category.
+
+Provide image preview and upload progress.
+
+Validate all fields.
+
+Display clear validation errors.
+
+## 8.5 Inventory Management
+
+Create a dedicated inventory page.
+
+Route:
+
+/admin/inventory
+
+Track:
+- Available stock.
+- Reserved stock.
+- Sold quantities.
+- Incoming stock.
+- Low-stock products.
+- Out-of-stock products.
+
+Stock status:
+
+- Available.
+- Low Stock.
+- Out of Stock.
+- Hidden.
+
+Admin can:
+- Increase stock.
+- Decrease stock.
+- Correct inventory.
+- Record stock adjustments.
+- Add an internal reason.
+- View inventory history.
+
+Every adjustment must create an audit record.
+
+Prevent negative stock.
+
+Use atomic server-side stock operations to prevent overselling when two customers purchase the same item simultaneously.
+
+For uncompleted orders, implement configurable stock reservation and expiration rules.
+
+Release reserved quantities when an order is cancelled or its reservation expires.
+
+Do not permanently deduct inventory twice.
+
+## 8.6 Order Management
+
+Create a dedicated page:
+
+/admin/orders
+
+This is one of the most important dashboard pages.
+
+Display orders in a searchable table.
+
+Columns:
+- Order number.
+- Customer name.
+- Phone.
+- Order date.
+- Number of items.
+- Order total.
+- Payment status.
+- Order status.
+- Shipping status.
+- Actions.
+
+Filters:
+- Order status.
+- Payment status.
+- Date range.
+- Governorate.
+- Customer name.
+- Order number.
+
+Order details page:
+
+/admin/orders/[id]
+
+Display:
+- Full customer details.
+- Ordered products.
+- Product snapshots.
+- Quantities.
+- Price breakdown.
+- Shipping fees.
+- Total.
+- Customer notes.
+- Payment information.
+- Delivery information.
+- Complete order history.
+
+Admin actions:
+
+- Confirm order.
+- Mark as awaiting payment.
+- Mark payment under review.
+- Confirm payment.
+- Start preparing order.
+- Mark as shipped.
+- Mark out for delivery.
+- Mark delivered.
+- Cancel order.
+- Refund order.
+
+Use confirmation dialogs for important actions.
+
+Prevent invalid status transitions.
+
+For example:
+- An unpaid order cannot be marked as paid by the customer.
+- An order cannot be shipped before payment unless the admin explicitly configures an approved exception.
+- A cancelled order cannot continue through the normal shipping process.
+
+## 8.7 Payment Management
+
+Create:
+
+/admin/payments
+
+Display:
+- Order number.
+- Customer.
+- Amount.
+- Payment status.
+- Payment method.
+- Payment date.
+- Admin who confirmed payment.
+- Verification note.
+
+Allow the admin to:
+- Review payments.
+- Add verification notes.
+- Confirm payment.
+- View payment history.
+
+Use a strong confirmation dialog before marking an order as paid.
+
+Example:
+
+"هل أنت متأكد من تأكيد استلام مبلغ الطلب MESK-2026-000123؟"
+
+Buttons:
+- تأكيد الدفع.
+- رجوع.
+
+Record the action in the audit log.
+
+## 8.8 Customer Management
+
+Create:
+
+/admin/customers
+
+Display:
+- Customer name.
+- Phone.
+- Number of orders.
+- Total purchases.
+- Last order date.
+- Customer status.
+
+Customer details page:
+- Contact information.
+- Address history.
+- Order history.
+- Total spending.
+- Customer notes.
+
+Protect customer personal data.
+
+Do not expose customer records to other customers.
+
+## 8.9 Category Management
+
+Create:
+
+/admin/categories
+
+Admin can:
+- Add category.
+- Edit category.
+- Upload category image.
+- Change category order.
+- Enable/disable category.
+- Assign products.
+- Manage subcategories.
+
+## 8.10 Website Content Management
+
+Create:
+
+/admin/content
+
+Allow admin to manage:
+- Hero banners.
+- Promotional banners.
+- Mesk story.
+- Homepage sections.
+- Featured collections.
+- Category display.
+- Footer information.
+- Announcement bar.
+- Social media links.
+- Contact links.
+
+Support banner scheduling and publication status.
+
+## 8.11 Shipping Management
+
+Create:
+
+/admin/shipping
+
+Allow admin to configure:
+- Governorate.
+- City or zone.
+- Shipping fee.
+- Estimated delivery range.
+- Remote area indicator.
+- Shipping availability.
+- Delivery instructions.
+
+Default remote-governorate estimate:
+
+2–7 days.
+
+Make it editable.
+
+## 8.12 Settings
+
+Create:
+
+/admin/settings
+
+Include:
+
+Store settings:
+- Store name.
+- Logo.
+- Currency: EGP.
+- Default language: Arabic.
+- Timezone: Africa/Cairo.
+
+Contact settings:
+- Official Facebook page.
+- Messenger destination.
+- Instagram URL.
+- TikTok URL.
+- Pinterest URL.
+
+Order settings:
+- Order number prefix.
+- Reservation expiration.
+- Cancellation rules.
+- Default order status.
+
+Inventory settings:
+- Low-stock threshold.
+- Stock reservation rules.
+
+Shipping settings:
+- Default delivery estimates.
+- Shipping fee rules.
+
+SEO settings:
+- Website title.
+- Website description.
+- Default social sharing image.
+
+Security settings:
+- Admin sessions.
+- Password policy.
+- Admin account management.
+
+## 8.13 Admin Roles and Permissions
+
+Support role-based access control.
+
+Default roles:
+
+SUPER ADMIN:
+- Full access.
+- Manage users.
+- Manage settings.
+- Manage all orders and products.
+- Confirm payments.
+
+PRODUCT MANAGER:
+- Manage products.
+- Manage categories.
+- Manage inventory.
+- No payment confirmation permission by default.
+
+ORDER MANAGER:
+- View and manage orders.
+- Update shipping status.
+- Access customer delivery details.
+- Payment confirmation permission must be explicitly granted.
+
+CONTENT MANAGER:
+- Manage banners.
+- Manage homepage.
+- Manage story.
+- Manage social links.
+- No financial or payment permissions.
+
+Permissions must be checked on the backend, not just hidden in the interface.
+
+---
+
+# PART 9 — DATABASE AND BACKEND ARCHITECTURE
+
+Build a real persistent backend.
+
+Preferred technology:
+
+Frontend:
+- React.
+- TypeScript.
+- Modern component architecture.
+- Tailwind CSS or equivalent design system.
+- Reusable UI components.
+
+Backend:
+- Secure server-side API.
+- Firebase Authentication where appropriate.
+- Cloud Firestore or another supported persistent database.
+- Firebase Storage or equivalent secure image storage.
+- Server-side functions for sensitive business operations.
+
+Use the technologies supported by the Google AI Studio environment.
+
+If Firebase integration is available, use it for authentication, database, and storage.
+
+Do not create a frontend-only simulation.
+
+Do not use localStorage as the primary database.
+
+## 9.1 Database Collections / Entities
+
+Design a normalized or appropriately structured data model for:
+
+users
+admins
+roles
+permissions
+customers
+categories
+products
+product_variants
+product_images
+carts
+cart_items
+orders
+order_items
+order_status_history
+payments
+inventory
+inventory_movements
+shipping_zones
+shipping_settings
+reviews
+banners
+site_settings
+notifications
+audit_logs
+discounts
+
+Use unique IDs and appropriate indexes.
+
+Create relationships between records.
+
+Store order snapshots independently of current product data.
+
+## 9.2 Real-Time Updates
+
+Where supported, use real-time database subscriptions for:
+- Order status updates.
+- Inventory changes.
+- Dashboard statistics.
+- Admin order lists.
+
+When the admin confirms payment, the customer tracking page must reflect the update without requiring the customer to place another order.
+
+## 9.3 Backend Business Logic
+
+All sensitive operations must execute on the server.
+
+Examples:
+- Creating orders.
+- Calculating final totals.
+- Validating prices.
+- Checking inventory.
+- Reserving stock.
+- Confirming payments.
+- Updating order status.
+- Releasing reserved inventory.
+
+Never trust prices, discounts, totals, or stock quantities supplied by the browser.
+
+---
+
+# PART 10 — APPLICATION SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement security as part of the architecture, not as an optional finishing step.
+
+## 10.1 Authentication
+
+- Secure authentication.
+- Strong password requirements.
+- Secure session management.
+- Session expiration.
+- Logout invalidation.
+- Password reset flow.
+- No public admin registration.
+- No default public admin credentials.
+- Protect all admin routes.
+
+## 10.2 Authorization
+
+Implement strict RBAC.
+
+Every admin API must verify:
+- Authenticated identity.
+- Required role.
+- Required permission.
+- Valid session.
+
+Do not rely on frontend route protection alone.
+
+## 10.3 Database Security
+
+If using Firebase:
+- Enable Firestore Security Rules.
+- Deny access by default.
+- Restrict customer data to authorized access.
+- Restrict admin operations by role.
+- Prevent customers from changing payment status.
+- Prevent customers from modifying order totals.
+- Prevent unauthorized stock changes.
+- Restrict storage uploads by file type and size.
+- Do not expose sensitive database records.
+
+Never use permissive rules such as allowing all users to read and write all records.
+
+## 10.4 API Security
+
+Implement:
+- Server-side input validation.
+- Output encoding.
+- Rate limiting.
+- Request size limits.
+- Secure error handling.
+- Proper authentication checks.
+- Authorization checks.
+- Protection against injection.
+- Protection against IDOR.
+- Protection against mass assignment.
+- CSRF protection where applicable.
+- Secure HTTP headers.
+- Content Security Policy.
+- CORS restrictions.
+
+Use parameterized queries where applicable.
+
+## 10.5 File Upload Security
+
+Validate:
+- File extension.
+- Actual MIME type.
+- Maximum file size.
+- Image dimensions where appropriate.
+
+Reject executable files.
+
+Generate safe filenames.
+
+Do not trust uploaded filenames.
+
+## 10.6 Secrets Management
+
+Never place:
+- API secret keys.
+- Admin credentials.
+- Database private credentials.
+- Service account private keys.
+- Payment verification secrets.
+
+Inside frontend code.
+
+Use secure environment variables and server-side secret management.
+
+Provide an .env.example file with placeholder values only.
+
+Never commit real secrets to Git.
+
+## 10.7 Audit Logging
+
+Record important admin activities:
+
+- Admin login.
+- Product creation.
+- Product edits.
+- Product deletion.
+- Inventory adjustments.
+- Order status changes.
+- Payment confirmations.
+- Cancellations.
+- Refunds.
+- Settings changes.
+- Admin permission changes.
+
+Each audit record should include:
+- Actor ID.
+- Action.
+- Entity type.
+- Entity ID.
+- Timestamp.
+- Relevant metadata.
+
+Audit logs must not be editable by ordinary admins.
+
+## 10.8 Privacy
+
+- Collect only required customer information.
+- Do not expose customer phone numbers publicly.
+- Do not expose addresses in public APIs.
+- Protect customer order lookup with verification.
+- Provide privacy and terms pages.
+- Avoid logging sensitive personal information unnecessarily.
+
+## 10.9 Operational Safety
+
+Implement:
+- Error boundaries.
+- Server-side logging.
+- Database backup strategy.
+- Recovery procedures.
+- Friendly error messages.
+- Loading states.
+- Empty states.
+- Retry handling.
+- Safe handling of failed order creation.
+
+Do not report successful payment or order creation unless the backend confirms it.
+
+---
+
+# PART 11 — UI/UX AND MOTION DESIGN
+
+The interface should feel premium, fluid, modern, and polished.
+
+Use controlled glassmorphism.
+
+Do not turn the entire website into transparent glass.
+
+## 11.1 Glassmorphism
+
+Use subtle frosted-glass effects for:
+- Floating header elements.
+- Search overlay.
+- Mega menu.
+- Cart drawer.
+- Wishlist drawer.
+- Modal dialogs.
+- Small promotional overlays.
+
+Characteristics:
+- backdrop-filter blur.
+- Semi-transparent ivory backgrounds.
+- Fine borders.
+- Subtle shadows.
+- Soft corner radius.
+- High text contrast.
+
+Maintain accessibility.
+
+## 11.2 Motion System
+
+Use smooth and consistent motion.
+
+Recommended:
+- Page transitions: 200–350ms.
+- Button transitions: 150–250ms.
+- Hover transitions: 200–300ms.
+- Drawer transitions: 250–350ms.
+- Product image zoom: subtle.
+- Section entrance animations: restrained.
+
+Use Framer Motion if supported.
+
+Animations must:
+- Preserve usability.
+- Avoid layout shifts.
+- Avoid blocking interactions.
+- Respect reduced-motion preferences.
+- Work on mobile.
+
+## 11.3 Navigation
+
+Implement:
+- Smooth page navigation.
+- Breadcrumbs.
+- Search overlay.
+- Mega menu.
+- Mobile navigation drawer.
+- Cart drawer.
+- Wishlist drawer.
+- Clear active states.
+
+Do not use fake links or nonfunctional buttons.
+
+Every visible action must work.
+
+## 11.4 Loading and Empty States
+
+Create branded states for:
+- Loading products.
+- Empty cart.
+- Empty wishlist.
+- No search results.
+- No orders.
+- Out-of-stock products.
+- Failed requests.
+- Successful order creation.
+
+Use the Mesk visual identity in these states.
+
+---
+
+# PART 12 — SEARCH, FILTERING AND SEO
+
+Implement a functional product search.
+
+Search by:
+- Product name.
+- Category.
+- SKU.
+- Description where appropriate.
+
+Filters:
+- Category.
+- Price range.
+- Color.
+- Size.
+- Availability.
+- Discount.
+- Product type.
+
+Sorting:
+- Newest.
+- Price low to high.
+- Price high to low.
+- Popularity based on real sales data.
+
+SEO:
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph tags.
+- Product structured data.
+- Sitemap.
+- Robots.txt.
+- Clean URLs.
+- Optimized image alt text.
+- Arabic SEO support.
+
+---
+
+# PART 13 — CUSTOMER ACCOUNT
+
+Allow customers to optionally create accounts.
+
+Features:
+- Register.
+- Login.
+- Logout.
+- Password reset.
+- Edit profile.
+- Manage addresses.
+- View order history.
+- Track current orders.
+- Manage wishlist.
+
+Guest checkout must also be supported.
+
+A guest customer should be able to track orders using order number and verified phone number.
+
+Never expose another customer's orders.
+
+---
+
+# PART 14 — ADDITIONAL BUSINESS FEATURES
+
+Implement these useful features:
+
+## 14.1 Discounts and Coupons
+
+Allow admin to create:
+- Percentage discounts.
+- Fixed amount discounts.
+- Product-specific discounts.
+- Category discounts.
+- Minimum order requirements.
+- Expiration dates.
+- Usage limits.
+
+Validate coupons on the backend.
+
+## 14.2 Low Stock Alerts
+
+Display admin alerts when inventory reaches a configurable threshold.
+
+Allow admin to configure the threshold per product or globally.
+
+## 14.3 Product Bundles
+
+Support grouped products and gift sets.
+
+Display bundle price and included items.
+
+Validate inventory for every included product.
+
+## 14.4 Wishlist
+
+Allow customers to save products.
+
+Support registered customers and appropriate guest persistence.
+
+## 14.5 Order Notes
+
+Customers can add delivery instructions.
+
+Admins can add private internal notes.
+
+Clearly separate customer-visible and admin-only notes.
+
+## 14.6 Product Reviews
+
+Only allow verified customers to review eligible purchased products.
+
+Support moderation before publication.
+
+## 14.7 Export and Reporting
+
+Allow authorized admins to export:
+- Orders.
+- Products.
+- Inventory.
+- Customers.
+- Sales reports.
+
+Use CSV or Excel formats.
+
+Protect exported personal data with role-based permissions.
+
+---
+
+# PART 15 — REQUIRED ROUTES AND PAGES
+
+Customer routes:
+
+/
+ /shop
+ /category/[slug]
+ /product/[slug]
+ /search
+ /cart
+ /checkout
+ /order-success/[orderNumber]
+ /track-order
+ /account
+ /account/orders
+ /account/wishlist
+ /our-story
+ /contact
+ /shipping-policy
+ /return-policy
+ /privacy-policy
+ /terms
+
+Admin routes:
+
+/admin/login
+/admin
+/admin/products
+/admin/products/new
+/admin/products/[id]
+/admin/categories
+/admin/inventory
+/admin/orders
+/admin/orders/[id]
+/admin/payments
+/admin/customers
+/admin/customers/[id]
+/admin/shipping
+/admin/content
+/admin/reviews
+/admin/discounts
+/admin/reports
+/admin/users
+/admin/settings
+/admin/audit-logs
+
+All routes must have correct access controls.
+
+---
+
+# PART 16 — RESPONSIVE DESIGN
+
+Build mobile-first responsive layouts.
+
+Desktop:
+- Full navigation.
+- Large hero banner.
+- Four-column product grid.
+- Full admin sidebar.
+
+Tablet:
+- Adjusted navigation.
+- Two or three product columns.
+- Collapsible admin sidebar.
+
+Mobile:
+- Compact header.
+- Mobile menu.
+- Two-column product grid.
+- Vertical hero composition.
+- Touch-friendly controls.
+- Sticky add-to-cart where appropriate.
+- Compact checkout.
+- Responsive admin dashboard.
+
+Test:
+- 360px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+No horizontal overflow.
+
+---
+
+# PART 17 — DEVELOPMENT AND IMPLEMENTATION RULES
+
+Follow these instructions throughout development.
+
+1. First inspect the available Google AI Studio project environment.
+2. Establish the complete architecture.
+3. Create the design system.
+4. Build the storefront.
+5. Build the backend and database.
+6. Build authentication and authorization.
+7. Build the admin dashboard.
+8. Implement the order workflow.
+9. Implement inventory management.
+10. Implement Messenger checkout.
+11. Implement payment confirmation.
+12. Implement customer tracking.
+13. Implement security rules.
+14. Test all critical workflows.
+15. Fix errors before declaring completion.
+
+Do not:
+- Build only a homepage.
+- Use static mock data as the final backend.
+- Create buttons without functionality.
+- Simulate payment confirmation.
+- Hardcode product inventory.
+- Expose admin secrets.
+- Skip database security.
+- Leave essential routes unfinished.
+- Replace the Mesk logo with generated text.
+- Replace Andalusian windows with ordinary cards.
+- Ignore Arabic RTL layout.
+
+Use reusable components.
+
+Maintain clean code.
+
+Separate frontend, backend, business logic, and database operations.
+
+Create clear types and interfaces.
+
+Provide meaningful error messages.
+
+Do not silently ignore failed operations.
+
+---
+
+# PART 18 — TESTING AND ACCEPTANCE CRITERIA
+
+Before declaring the project complete, verify the following.
+
+## Storefront
+- Homepage renders correctly.
+- All categories work.
+- Product pages load real database data.
+- Search works.
+- Filters work.
+- Product images load.
+- Mobile layouts work.
+- All navigation links work.
+
+## Shopping
+- Add to cart works.
+- Remove from cart works.
+- Quantity updates work.
+- Stock validation works.
+- Price calculation works.
+- Shipping calculation works.
+- Checkout validation works.
+
+## Orders
+- Order creation works.
+- Unique order number is generated.
+- Duplicate submissions are prevented.
+- Order details are saved.
+- Messenger button opens the configured destination.
+- Order tracking works.
+- Guest verification works.
+
+## Payments
+- Customer cannot mark an order as paid.
+- Unauthorized admins cannot confirm payments.
+- Authorized admins can confirm payments.
+- Payment confirmation is recorded.
+- Customer sees the updated status.
+- Payment cannot be confirmed twice accidentally.
+
+## Inventory
+- Product stock updates correctly.
+- Low-stock alerts work.
+- Out-of-stock products are handled correctly.
+- Reservations are released when appropriate.
+- Concurrent orders do not oversell stock.
+
+## Admin
+- Admin login works.
+- Role restrictions work.
+- Product creation works.
+- Product editing works.
+- Image upload works.
+- Category management works.
+- Order management works.
+- Inventory management works.
+- Shipping management works.
+- Reports use real database data.
+
+## Security
+- Public users cannot access admin routes.
+- Customer data is protected.
+- Admin permissions are enforced server-side.
+- Database rules are restrictive.
+- Secrets are not exposed.
+- Inputs are validated.
+- File uploads are validated.
+- Audit logging works.
+
+---
+
+# PART 19 — FINAL DELIVERY REQUIREMENTS
+
+The final result must include:
+
+1. Complete Mesk storefront.
+2. Complete responsive design.
+3. Custom Andalusian architectural frame system.
+4. Complete product catalog.
+5. Working shopping cart.
+6. Messenger-based checkout.
+7. Complete order lifecycle.
+8. Admin-controlled payment confirmation.
+9. Customer order tracking.
+10. Complete admin dashboard.
+11. Inventory management.
+12. Customer management.
+13. Shipping management.
+14. Content management.
+15. Secure authentication.
+16. Database security rules.
+17. Environment variable example.
+18. Database structure.
+19. Setup documentation.
+20. Deployment instructions.
+21. Testing report.
+22. Admin user provisioning instructions.
+
+The project should be structured for future expansion.
+
+Do not declare a feature complete unless it has been implemented and tested.
+
+If a service requires external credentials or configuration, build its integration points, clearly identify the missing configuration, and provide setup instructions. Never fabricate successful integration.
+
+---
+
+# FINAL DESIGN VISION
+
+MESK must look like a premium digital boutique combining Andalusian architectural beauty with Egyptian heritage.
+
+The customer should experience:
+
+- Beautiful architectural product windows.
+- Elegant burgundy and ivory colors.
+- Blue ceramic decorative details.
+- Carefully presented product photography.
+- Smooth glassmorphism interactions.
+- Clear navigation.
+- Simple shopping.
+- Transparent order tracking.
+- Reliable communication through Messenger.
+
+The admin should experience:
+
+- Full control over products.
+- Full control over stock.
+- Full control over orders.
+- Manual payment verification.
+- Complete customer and shipping management.
+- Clear sales analytics.
+- Secure operational controls.
+
+**Most important priority: Build a real, functional e-commerce business system with a distinctive Mesk identity, not merely a beautiful website mockup.**
+
+Begin implementation now. First establish the architecture and design system, then build the application in complete, testable stages. Preserve all requirements throughout development.
