@@ -12,6 +12,7 @@ The existing Supabase project has the base schema and transactional order functi
 
 - Inspected current production project state before changes. It remains healthy; the approved 16 categories exist and there are no products, orders, profiles, or admin roles. No synthetic customer, product, price, or order records were inserted.
 - The existing remote migration history includes the base schema/security migrations and the earlier transactional workflow migration (`20261203213636`).
+- Verified RLS is enabled on all 23 public application tables. This confirms RLS configuration, not customer-to-customer or role-level policy behavior.
 - Added local feature-branch code for server-priced, stock-checked, idempotent checkout with order, immutable order-item, payment, history, notification, and inventory-reservation writes in one database transaction. Payment starts `UNPAID`; Messenger does not change payment state. The local branch tightens success-summary access with a checkout UUID proof.
 - Connected customer registration/login/session restoration/logout and recovery links to Supabase Auth. Customer order reads omit internal admin notes. Customer tracking still requires matching phone or authenticated ownership.
 - Added permission-checked Supabase endpoints for category/product CRUD, storage image upload, order listing/status/notes, manual payment confirmation, discount CRUD/validation, review submission/moderation, shipping-zone updates, customer order views, content/settings, inventory movement reads/adjustment/reservation release, and audit-log reads.
@@ -41,7 +42,7 @@ The existing Supabase project has the base schema and transactional order functi
 
 - No isolated staging project/schema or synthetic Customer A, Customer B, Super Admin, Order Manager, or Product Manager accounts were available. This environment has no local Supabase secrets and no Docker runtime. The existing project was not used as a DAST target.
 - Customer-to-customer isolation, role separation, unauthorized mutation, admin payment confirmation, Storage RLS, file upload abuse, session expiry, IDOR, CSRF, XSS, SQL injection, price manipulation, duplicate requests, concurrent stock contention, and the complete customer/admin journeys have not been exercised with authenticated accounts.
-- OWASP ZAP baseline/authenticated DAST has not run. Semgrep, CodeQL, OSV-Scanner, and Gitleaks passed in prior GitHub Actions run [47205291792](https://github.com/hamzawy-s/-mesk/actions/runs/47205291792), which predates this follow-up code. Trivy exited successfully in that run but reported no supported files and showed vulnerability/misconfiguration scanners as not scanned. Those prior results do not cover the current changes.
+- OWASP ZAP baseline/authenticated DAST has not run. No authenticated integration or authorization test suite ran.
 - Current database advisor checks after the restore returned no issues; live checkout, Auth email delivery, Storage operations, and authorized administrator RPC paths were not executed.
 - Supabase free-plan usage, automated backup/export, and data/Storage recovery were not verified.
 
@@ -49,6 +50,7 @@ The existing Supabase project has the base schema and transactional order functi
 
 | Severity | Evidence | Remediation | Retest |
 |---|---|---|---|
+| **High — public order-summary IDOR** | A read-only privilege check on the current remote project returned `anon_can_read_order_success = true` for `public.mesk_order_success(text)`. The deployed `SECURITY DEFINER` implementation accepts a sequential order number and returns customer first name, order total, payment/shipping state, and item names/quantities. | Revoke the legacy overload and deploy the local keyed-success migration only after isolated staging and owner approval; enumerate order IDs and prove wrong/missing UUIDs fail. | **Open.** No production change was made under the no-deploy instruction; staging retest unavailable. |
 | High / launch blocker | Auth user creation in `/api/admin/users` returns 501; the project has no admin role rows, and no service-role credential is available here. | Provision a trusted first admin; implement server-only Auth user invite/deactivation using a secret held outside the browser; grant explicit least-privilege permissions; test each role in isolation. | Not tested; no admin test identities. |
 | High / launch blocker | The legacy UI calls analytics/export and other admin routes that remain behind the Supabase 503 guard. | Migrate each called route to permission-checked Supabase queries and test its pagination and authorization. | Not tested. |
 | High / launch blocker | Variant CRUD and category/banner image lifecycle are absent; upload replacement/deletion and optimization are incomplete. | Add transactional variant CRUD and scoped Storage policies; delete objects only after references are removed; verify content-type and size on staging. | Not tested; no upload identity or staging. |
@@ -57,9 +59,9 @@ The existing Supabase project has the base schema and transactional order functi
 | Informational | Supabase advisor reports no issues, but its checks do not exercise application-level RBAC, Auth, or Storage behavior. | Keep the advisor result separate from authenticated API and DAST evidence. | Advisor checks complete; application-level retest not run. |
 | Process / deployment control | The three follow-up DDL migrations were applied to the existing project before being restored. The migration history records both actions. | Keep the feature migrations local until an isolated staging target and approval are available; verify remote/local migration alignment before any future apply. | Remote signatures checked after restore; application integration not tested. |
 
-## Prior CI evidence (before this follow-up)
+## Current CI evidence
 
-GitHub Actions run [47205291792](https://github.com/hamzawy-s/-mesk/actions/runs/47205291792) passed quality, Semgrep (261 rules, 52 files, 0 findings), CodeQL, OSV-Scanner (315 packages in `bun.lock`, no issues), and Gitleaks. Trivy did not scan supported vulnerability/misconfiguration inputs; its successful exit was not a clean scan. Rerun the full CI and scanners on the current feature-branch commit before release.
+GitHub Actions run [47213635869](https://github.com/hamzawy-s/-mesk/actions/runs/47213635869) passed quality (lint, seven unit tests, build), Semgrep, CodeQL, OSV-Scanner, Gitleaks, and Trivy. OSV-Scanner checked 315 packages in `bun.lock` and reported no issues. Gitleaks scanned the pushed commit and reported no leaks. Trivy 0.77 parsed `bun.lock` and reported 0 vulnerabilities in its default production-dependency scope; it explicitly excluded development/test packages. The current Trivy job does not run misconfiguration checks because there are no tracked supported IaC files. Trivy's supported inputs are lock files and recognized IaC/config formats; no full misconfiguration coverage is claimed ([Trivy filesystem coverage](https://trivy.dev/docs/latest/guide/target/filesystem/), [Trivy Bun coverage](https://trivy.dev/docs/latest/coverage/language/nodejs/)). OWASP ZAP is not in the workflow and was not run.
 
 ## Release decision
 
