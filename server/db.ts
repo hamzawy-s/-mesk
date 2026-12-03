@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { isSupabaseConfigured } from './supabase';
 import type {
   ArchVariant,
   Category,
@@ -795,9 +796,15 @@ function seedInitialData() {
 }
 
 initSchema();
-seedInitialData();
+if (!isSupabaseConfigured()) {
+  seedInitialData();
+}
 
 // Helper queries
+export function getDefaultSiteSettings(): SiteSettings {
+  return { ...DEFAULT_SETTINGS, faqItems: [...DEFAULT_SETTINGS.faqItems] };
+}
+
 export function getSiteSettings(): SiteSettings {
   const row = db.prepare(`SELECT value_json FROM site_settings WHERE key = 'global'`).get() as
     | { value_json: string }

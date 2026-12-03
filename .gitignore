@@ -2,6 +2,10 @@ node_modules/
 build/
 dist/
 coverage/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+supabase/.temp/
 .DS_Store
 *.log
 .env*

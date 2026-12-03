@@ -4,6 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import multer from 'multer';
 import rateLimit from 'express-rate-limit';
+import { checkSupabaseConnection, isSupabaseConfigured } from './supabase';
+import {
+  loadSupabaseBootstrap,
+  loadSupabaseCategories,
+  loadSupabaseProductDetail,
+  loadSupabaseProducts,
+  loadSupabaseShippingZones,
+} from './supabase-storefront';
 import {
   db,
   generateNextOrderNumber,
@@ -40,6 +48,7 @@ import {
   validateEgyptianPhone,
 } from '../src/shared/rules';
 import type { AdminRole, OrderStatus, Permission } from '../src/shared/types';
+import type { Product } from '../src/shared/types';
 
 // Real-time SSE clients
 const sseClients = new Set<express.Response>();
@@ -97,6 +106,20 @@ function slugifyArabicOrLatin(input: string): string {
 export function createApiRouter(): express.Router {
   const router = express.Router();
 
+  router.get('/health/supabase', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!isSupabaseConfigured()) {
+      res.status(503).json({ ok: false, code: 'SUPABASE_NOT_CONFIGURED' });
+      return;
+    }
+    try {
+      await checkSupabaseConnection();
+      res.json({ ok: true, database: 'reachable' });
+    } catch {
+      res.status(503).json({ ok: false, code: 'SUPABASE_UNAVAILABLE' });
+    }
+  });
+
   const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 40,
@@ -131,7 +154,15 @@ export function createApiRouter(): express.Router {
   // ──────────────────────────────────────────────────────────────
   // PUBLIC STOREFRONT API
   // ──────────────────────────────────────────────────────────────
-  router.get('/storefront/bootstrap', (_req, res) => {
+  router.get('/storefront/bootstrap', async (_req, res) => {
+    if (isSupabaseConfigured()) {
+      try {
+        res.json(await loadSupabaseBootstrap());
+      } catch {
+        res.status(503).json({ error: 'تعذر تحميل بيانات المتجر حاليًا.' });
+      }
+      return;
+    }
     const settings = getSiteSettings();
     const announcements = db
       .prepare(`SELECT * FROM announcements WHERE is_active = 1 ORDER BY priority ASC`)
@@ -219,7 +250,15 @@ export function createApiRouter(): express.Router {
     });
   });
 
-  router.get('/categories', (_req, res) => {
+  router.get('/categories', async (_req, res) => {
+    if (isSupabaseConfigured()) {
+      try {
+        res.json({ categories: await loadSupabaseCategories() });
+      } catch {
+        res.status(503).json({ error: 'تعذر تحميل التصنيفات حاليًا.' });
+      }
+      return;
+    }
     const categories = db
       .prepare(
         `SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.is_active = 1) as product_count
@@ -230,7 +269,7 @@ export function createApiRouter(): express.Router {
     res.json({ categories });
   });
 
-  router.get('/products', (req, res) => {
+  router.get('/products', async (req, res) => {
     const q = String(req.query.q || '').trim();
     const categorySlug = String(req.query.category || '').trim();
     const color = String(req.query.color || '').trim();
@@ -241,14 +280,24 @@ export function createApiRouter(): express.Router {
     const maxPrice = req.query.maxPrice ? Number(req.query.maxPrice) : null;
     const sort = String(req.query.sort || 'newest');
 
-    const rows = db
-      .prepare(
-        `SELECT p.*, c.name as category_name, c.slug as category_slug
-         FROM products p JOIN categories c ON c.id = p.category_id
-         WHERE p.is_active = 1 AND c.is_active = 1`
-      )
-      .all()
-      .map(mapProductRow);
+    let rows: Product[];
+    if (isSupabaseConfigured()) {
+      try {
+        rows = await loadSupabaseProducts();
+      } catch {
+        res.status(503).json({ error: 'تعذر تحميل المنتجات حاليًا.' });
+        return;
+      }
+    } else {
+      rows = db
+        .prepare(
+          `SELECT p.*, c.name as category_name, c.slug as category_slug
+           FROM products p JOIN categories c ON c.id = p.category_id
+           WHERE p.is_active = 1 AND c.is_active = 1`
+        )
+        .all()
+        .map(mapProductRow);
+    }
 
     const filtered = rows.filter((p) => {
       if (categorySlug && p.categorySlug !== categorySlug) return false;
@@ -279,8 +328,21 @@ export function createApiRouter(): express.Router {
     res.json({ products: filtered });
   });
 
-  router.get('/products/:slug', (req, res) => {
+  router.get('/products/:slug', async (req, res) => {
     const slug = decodeURIComponent(req.params.slug);
+    if (isSupabaseConfigured()) {
+      try {
+        const detail = await loadSupabaseProductDetail(slug);
+        if (!detail) {
+          res.status(404).json({ error: 'المنتج غير موجود أو غير متاح حاليًا.' });
+          return;
+        }
+        res.json(detail);
+      } catch {
+        res.status(503).json({ error: 'تعذر تحميل المنتج حاليًا.' });
+      }
+      return;
+    }
     const row = db
       .prepare(
         `SELECT p.*, c.name as category_name, c.slug as category_slug
@@ -318,12 +380,31 @@ export function createApiRouter(): express.Router {
     res.json({ product, related, reviews });
   });
 
-  router.get('/shipping-zones', (_req, res) => {
+  router.get('/shipping-zones', async (_req, res) => {
+    if (isSupabaseConfigured()) {
+      try {
+        res.json({ zones: await loadSupabaseShippingZones() });
+      } catch {
+        res.status(503).json({ error: 'تعذر تحميل مناطق الشحن حاليًا.' });
+      }
+      return;
+    }
     const zones = db
       .prepare(`SELECT * FROM shipping_zones WHERE is_active = 1 ORDER BY is_remote ASC, fee ASC`)
       .all()
       .map(mapShippingZoneRow);
     res.json({ zones });
+  });
+
+  // Do not continue writing to the legacy SQLite store once the Supabase
+  // connection is enabled. The remaining customer/admin mutations must be
+  // migrated before this mode is safe for transactions.
+  router.use((req, res, next) => {
+    if (!isSupabaseConfigured()) {
+      next();
+      return;
+    }
+    res.status(503).json({ error: 'يتطلب هذا الإجراء استكمال ترحيل عمليات المتجر إلى قاعدة البيانات الجديدة.' });
   });
 
   router.post('/coupons/validate', (req, res) => {
