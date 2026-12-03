@@ -61,7 +61,4 @@ jobs:
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567
-        with:
-          version: v0.60.0
-      - run: trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --exit-code 1 .
+      - run: docker run --rm -v "$GITHUB_WORKSPACE:/workspace" aquasec/trivy:0.60.0 fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --exit-code 1 /workspace
