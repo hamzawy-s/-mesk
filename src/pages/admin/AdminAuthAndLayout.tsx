@@ -52,16 +52,15 @@ export const AdminLoginPage: React.FC = () => {
     setError(null);
     setBusy(true);
     try {
-      const url = needsSetup ? '/api/admin/auth/bootstrap' : '/api/admin/auth/login';
-      const body = needsSetup ? { name, email, password } : { email, password };
-      const res = await fetch(url, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
+      if (needsSetup) throw new Error('تهيئة المدير الأول تتم من خلال إجراء إداري موثوق.');
+      const { data, error } = await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.signInWithPassword({ email, password });
+      if (error || !data.session) throw new Error('بيانات الدخول غير صحيحة.');
+      const res = await fetch('/api/admin/auth/me', { headers: { Authorization: `Bearer ${data.session.access_token}` } });
       const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'تعذر تسجيل الدخول');
+      if (!res.ok) {
+        await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.signOut();
+        throw new Error(d.error || 'هذا الحساب غير مخول بدخول لوحة الإدارة.');
+      }
       setAdminSession(d.token, d.admin);
       showToast(`مرحبًا بكِ في لوحة إدارة مِسك، ${d.admin.name}`);
       navigate('/admin');
@@ -229,6 +228,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       credentials: 'include',
       headers: { Authorization: `Bearer ${adminToken}` },
     }).catch(() => {});
+    await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.signOut().catch(() => {});
     setAdminSession(null, null);
     navigate('/admin/login');
   };

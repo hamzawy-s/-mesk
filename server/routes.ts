@@ -5,6 +5,7 @@ import path from 'node:path';
 import multer from 'multer';
 import rateLimit from 'express-rate-limit';
 import { checkSupabaseConnection, isSupabaseConfigured } from './supabase';
+import { createSupabaseApiRouter } from './supabase-api';
 import {
   loadSupabaseBootstrap,
   loadSupabaseCategories,
@@ -395,6 +396,10 @@ export function createApiRouter(): express.Router {
       .map(mapShippingZoneRow);
     res.json({ zones });
   });
+
+  if (isSupabaseConfigured()) {
+    router.use(createSupabaseApiRouter());
+  }
 
   // Do not continue writing to the legacy SQLite store once the Supabase
   // connection is enabled. The remaining customer/admin mutations must be

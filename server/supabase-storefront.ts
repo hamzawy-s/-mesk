@@ -1,5 +1,5 @@
 import type { Json, Tables } from '../src/shared/database.types';
-import type { Category, Product, ProductImage, ProductVariant, Review, ShippingZone } from '../src/shared/types';
+import type { Announcement, Category, Product, ProductImage, ProductVariant, Review, ShippingZone } from '../src/shared/types';
 import { computeStockStatus } from '../src/shared/rules';
 import { getDefaultSiteSettings } from './db';
 import { createServerSupabaseClient } from './supabase';
@@ -15,7 +15,7 @@ function asObject(value: Json): Record<string, Json | undefined> {
   return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 }
 
-function mapCategory(row: CategoryRow, productCount = 0): Category {
+export function mapCategory(row: CategoryRow, productCount = 0): Category {
   return {
     id: row.id,
     name: row.name,
@@ -46,7 +46,7 @@ function mapVariant(row: VariantRow): ProductVariant {
   };
 }
 
-function mapProduct(
+export function mapProduct(
   row: ProductRow,
   category: CategoryRow | undefined,
   images: ImageRow[],
@@ -107,7 +107,7 @@ function mapProduct(
   };
 }
 
-function mapShipping(row: ShippingRow): ShippingZone {
+export function mapShipping(row: ShippingRow): ShippingZone {
   return {
     id: row.id,
     governorate: row.governorate,
@@ -122,7 +122,7 @@ function mapShipping(row: ShippingRow): ShippingZone {
   };
 }
 
-function mapReview(row: ReviewRow, productName?: string): Review {
+export function mapReview(row: ReviewRow, productName?: string): Review {
   return {
     id: row.id,
     productId: row.product_id,
@@ -204,6 +204,9 @@ export async function loadSupabaseBootstrap() {
   const publicSettings = settingsValue && typeof settingsValue === 'object' && !Array.isArray(settingsValue)
     ? settingsValue as Partial<ReturnType<typeof getDefaultSiteSettings>>
     : {};
+  const announcementsValue = settingsValue && typeof settingsValue === 'object' && !Array.isArray(settingsValue)
+    ? (settingsValue as Record<string, unknown>).announcements
+    : null;
   const banners = (bannersResult.data ?? []).map((row) => ({
     id: row.id,
     title: row.title,
@@ -224,7 +227,7 @@ export async function loadSupabaseBootstrap() {
 
   return {
     settings,
-    announcements: [],
+    announcements: Array.isArray(announcementsValue) ? announcementsValue as Announcement[] : [],
     banners,
     categories: categories.map((row) => mapCategory(row, categoryCounts.get(row.id) ?? 0)),
     featuredProducts: products.filter((product) => product.isFeatured).slice(0, 12),

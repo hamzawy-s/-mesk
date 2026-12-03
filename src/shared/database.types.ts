@@ -1120,6 +1120,46 @@ export type Database = {
         }
         Returns: undefined
       }
+      create_mesk_order: {
+        Args: {
+          p_address_line: string
+          p_alt_phone: string
+          p_building_number: string
+          p_city: string
+          p_coupon_code: string
+          p_customer_email: string
+          p_customer_name: string
+          p_customer_note: string
+          p_customer_phone: string
+          p_delivery_instructions: string
+          p_floor_apartment: string
+          p_governorate: string
+          p_idempotency_key: string
+          p_items: Json
+          p_shipping_zone_id: string
+        }
+        Returns: Json
+      }
+      mesk_order_success: {
+        Args: { p_order_number: string; p_access_key: string }
+        Returns: Json
+      }
+      adjust_mesk_inventory: {
+        Args: { p_product_id: string; p_delta: number; p_reason: string }
+        Returns: undefined
+      }
+      release_expired_mesk_reservations: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      track_mesk_order: {
+        Args: { p_order_number: string; p_phone: string }
+        Returns: Json
+      }
+      update_mesk_order_status: {
+        Args: { p_note?: string; p_next_status: string; p_order_id: string; p_tracking_number?: string }
+        Returns: undefined
+      }
     }
     Enums: {
       mesk_admin_role:
