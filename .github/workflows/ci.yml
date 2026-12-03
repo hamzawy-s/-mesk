@@ -68,4 +68,4 @@ jobs:
       - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567
         with:
           version: v0.60.0
-      - run: trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --exit-code 1 .`n
+      - run: trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --exit-code 1 .
