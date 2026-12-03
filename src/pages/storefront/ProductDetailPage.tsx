@@ -7,7 +7,7 @@ import { MeskArch } from '../../components/MeskArch';
 import { ProductCard } from '../../components/ProductCard';
 
 export const ProductDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
-  const { navigate, addToCart, wishlistIds, toggleWishlist, showToast } = useMesk();
+  const { navigate, addToCart, wishlistIds, toggleWishlist, showToast, customerToken } = useMesk();
   const [product, setProduct] = useState<Product | null>(null);
   const [related, setRelated] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -92,7 +92,7 @@ export const ProductDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(customerToken ? { Authorization: `Bearer ${customerToken}` } : {}) },
         body: JSON.stringify({
           productId: product.id,
           orderNumber: revOrderNo,

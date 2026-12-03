@@ -183,28 +183,47 @@ export const MeskProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [reloadBootstrap]);
 
   useEffect(() => {
-    if (!currentPath.startsWith('/admin') || currentPath.startsWith('/admin/login') || adminToken) {
-      setAdminAuthChecked(true);
-      return;
-    }
     let active = true;
-    fetch('/api/admin/auth/me', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active) return;
-        if (data?.admin && data?.token) {
-          setAdminToken(data.token);
-          setAdminUser(data.admin);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setAdminAuthChecked(true);
-      });
-    return () => {
-      active = false;
+    let subscription: { unsubscribe: () => void } | undefined;
+    const hydrate = async (token: string | null, path: string) => {
+      if (!active) return;
+      if (!token) {
+        setCustomerSession(null, null);
+        setAdminSession(null, null);
+        setAdminAuthChecked(!path.startsWith('/admin') || path.startsWith('/admin/login'));
+        return;
+      }
+      setCustomerToken(token);
+      const headers = { Authorization: `Bearer ${token}` };
+      const [customerRes, adminRes] = await Promise.all([
+        fetch('/api/customer/me', { headers }),
+        fetch('/api/admin/auth/me', { headers }),
+      ]);
+      if (!active) return;
+      if (customerRes.ok) {
+        const data = await customerRes.json();
+        setCustomerUser(data.customer);
+      } else setCustomerUser(null);
+      if (adminRes.ok) {
+        const data = await adminRes.json();
+        setAdminToken(token);
+        setAdminUser(data.admin);
+      } else {
+        setAdminToken(null);
+        setAdminUser(null);
+      }
+      setAdminAuthChecked(true);
     };
-  }, [currentPath, adminToken]);
+    import('../lib/supabase').then(({ getBrowserSupabaseClient }) => {
+      const client = getBrowserSupabaseClient();
+      client.auth.getSession().then(({ data }) => void hydrate(data.session?.access_token ?? null, currentPath));
+      const { data } = client.auth.onAuthStateChange((_event, session) => void hydrate(session?.access_token ?? null, currentPath));
+      subscription = data.subscription;
+    }).catch(() => {
+      if (active) setAdminAuthChecked(true);
+    });
+    return () => { active = false; subscription?.unsubscribe(); };
+  }, [currentPath]);
 
   // Real-time SSE updates
   useEffect(() => {

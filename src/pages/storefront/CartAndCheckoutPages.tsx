@@ -125,7 +125,7 @@ export const CheckoutPage: React.FC = () => {
   const [couponError, setCouponError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [idempotencyKey] = useState(() => `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
 
   useEffect(() => {
     if (zones.length > 0 && !zones.some((z) => z.governorate === governorate)) {
@@ -134,7 +134,7 @@ export const CheckoutPage: React.FC = () => {
   }, [zones, governorate]);
 
   const activeZone = zones.find((z) => z.governorate === governorate);
-  const shippingFee = activeZone?.fee ?? 60;
+  const shippingFee = activeZone?.fee ?? 0;
   const discountAmount = appliedCoupon?.discountAmount ?? 0;
   const totalAmount = Math.max(0, cartSubtotal - discountAmount + shippingFee);
 
@@ -169,6 +169,10 @@ export const CheckoutPage: React.FC = () => {
       setFormError('حقيبة التسوق فارغة.');
       return;
     }
+    if (!activeZone) {
+      setFormError('التوصيل غير متاح حاليًا. يرجى المحاولة لاحقًا.');
+      return;
+    }
     const phoneCheck = validateEgyptianPhone(phone);
     if (!phoneCheck.valid) {
       setFormError(phoneCheck.error || 'رقم الهاتف غير صحيح.');
@@ -185,6 +189,8 @@ export const CheckoutPage: React.FC = () => {
         headers,
         body: JSON.stringify({
           idempotencyKey,
+          shippingZoneId: activeZone.id,
+          email: customerUser?.email ?? '',
           customerName,
           phone,
           altPhone,
@@ -208,7 +214,9 @@ export const CheckoutPage: React.FC = () => {
       const d = await res.json();
       if (!res.ok) throw new Error(d.error || 'تعذر تسجيل الطلب');
 
+      sessionStorage.setItem(`mesk_order_key_${d.order.orderNumber}`, idempotencyKey);
       clearCart();
+      setIdempotencyKey(crypto.randomUUID());
       navigate(`/order-success/${encodeURIComponent(d.order.orderNumber)}`);
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'تعذر تسجيل الطلب');
@@ -515,7 +523,8 @@ export const OrderSuccessPage: React.FC<{ orderNumber: string }> = ({ orderNumbe
   const [copiedOrder, setCopiedOrder] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/orders/success/${encodeURIComponent(orderNumber)}`)
+    const orderKey = sessionStorage.getItem(`mesk_order_key_${orderNumber}`);
+    fetch(`/api/orders/success/${encodeURIComponent(orderNumber)}`, { headers: orderKey ? { 'X-Mesk-Order-Key': orderKey } : {} })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setData(d))
       .catch(() => {});
@@ -537,7 +546,7 @@ export const OrderSuccessPage: React.FC<{ orderNumber: string }> = ({ orderNumbe
         </div>
 
         <h1 className="font-display text-2xl md:text-3xl font-semibold text-[#581526]">
-          تم تسجيل طلبك بنجاح
+          تم تأكيد طلبك بنجاح، برجاء إتمام الدفع عبر ماسنجر.
         </h1>
 
         <div className="inline-flex items-center gap-3 bg-[#F6EBDD] border border-[#D9AD7C]/60 px-4 py-2.5">
@@ -556,7 +565,7 @@ export const OrderSuccessPage: React.FC<{ orderNumber: string }> = ({ orderNumbe
         </div>
 
         <p className="text-base text-[#2A0D16] font-medium">
-          طلبك الآن في انتظار استكمال الدفع عبر ماسنجر.
+          برجاء إتمام الدفع عبر ماسنجر.
         </p>
 
         {data && (

@@ -255,7 +255,7 @@ export const CustomerAccountPage: React.FC<{ initialTab?: 'profile' | 'orders' |
   initialTab = 'profile',
 }) => {
   const { customerToken, customerUser, setCustomerSession, bootstrap, wishlistIds, showToast, navigate } = useMesk();
-  const [mode, setMode] = useState<'login' | 'register' | 'reset'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'reset' | 'recovery'>(() => new URLSearchParams(window.location.search).get('recovery') === '1' ? 'recovery' : 'login');
   const [tab, setTab] = useState<'profile' | 'orders' | 'wishlist'>(initialTab);
 
   const [name, setName] = useState('');
@@ -302,20 +302,41 @@ export const CustomerAccountPage: React.FC<{ initialTab?: 'profile' | 'orders' |
         mode === 'register'
           ? { name, phone, email, password }
           : mode === 'reset'
-            ? { phone, email, newPassword: password }
-            : { phone, password };
+            ? { email }
+            : { email, password };
 
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'تعذر إتمام العملية');
+      let d: any;
+      if (mode === 'recovery') {
+        const { error } = await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.updateUser({ password });
+        if (error) throw new Error('تعذر تحديث كلمة المرور. افتحي رابط الاستعادة مرة أخرى.');
+        d = { message: 'تم تحديث كلمة المرور.' };
+      } else if (mode === 'login') {
+        const { data, error } = await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.signInWithPassword({ email, password });
+        if (error || !data.session || !data.user) throw new Error('بيانات الدخول غير صحيحة.');
+        const profileRes = await fetch('/api/customer/me', { headers: { Authorization: `Bearer ${data.session.access_token}` } });
+        const profileData = await profileRes.json();
+        if (!profileRes.ok) throw new Error(profileData.error || 'تعذر تحميل الحساب.');
+        d = { token: data.session.access_token, customer: profileData.customer };
+      } else if (mode === 'register') {
+        const { data, error } = await (await import('../../lib/supabase')).getBrowserSupabaseClient().auth.signUp({ email, password, options: { data: { full_name: name, phone } } });
+        if (error) throw new Error('تعذر إنشاء الحساب. تحققي من البيانات أو استخدمي تسجيل الدخول.');
+        d = { token: data.session?.access_token ?? null, customer: data.user ? { id: data.user.id, name, phone, email } : null, requiresEmailConfirmation: !data.session, message: 'أرسلنا رابط التحقق إلى بريدك الإلكتروني.' };
+      } else {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'تعذر إتمام العملية');
+      }
 
-      if (mode === 'reset') {
-        showToast(d.message || 'تم تحديث كلمة المرور.');
+      if (mode === 'reset' || mode === 'recovery') {
+        showToast(d.message || 'إذا كان البريد مسجلًا، سيصلك رابط استعادة كلمة المرور.');
+        if (mode === 'recovery') {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('recovery');
+          window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        }
         setMode('login');
+      } else if (mode === 'register' && d.requiresEmailConfirmation) {
+        setAuthError(d.message || 'تحققي من بريدك الإلكتروني لتفعيل الحساب.');
       } else {
         setCustomerSession(d.token, d.customer);
         showToast(`مرحبًا بكِ في مِسك، ${d.customer.name}`);
@@ -343,7 +364,7 @@ export const CustomerAccountPage: React.FC<{ initialTab?: 'profile' | 'orders' |
       <div className="mx-auto max-w-md px-4 py-12 md:py-16">
         <div className="bg-[#FFF9F1] border border-[#D9AD7C]/45 p-6 md:p-8 space-y-5">
           <h1 className="font-display text-2xl font-semibold text-[#581526] text-center">
-            {mode === 'register' ? 'إنشاء حساب عميلة' : mode === 'reset' ? 'استعادة كلمة المرور' : 'تسجيل الدخول'}
+            {mode === 'register' ? 'إنشاء حساب عميلة' : mode === 'recovery' || mode === 'reset' ? 'استعادة كلمة المرور' : 'تسجيل الدخول'}
           </h1>
 
           <div className="flex border-b border-[#D9AD7C]/35 text-xs md:text-sm">
@@ -380,30 +401,24 @@ export const CustomerAccountPage: React.FC<{ initialTab?: 'profile' | 'orders' |
                 className="w-full border border-[#D9AD7C]/60 bg-[#F6EBDD]/30 px-3 py-2.5 text-sm"
               />
             )}
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="رقم الموبايل المصري (01...)"
-              className="w-full border border-[#D9AD7C]/60 bg-[#F6EBDD]/30 px-3 py-2.5 text-sm tabular-nums"
-            />
-            {(mode === 'register' || mode === 'reset') && (
+            {(mode === 'register' || mode === 'reset' || mode === 'login') && (
               <input
                 type="email"
-                required={mode === 'reset'}
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="البريد الإلكتروني"
                 className="w-full border border-[#D9AD7C]/60 bg-[#F6EBDD]/30 px-3 py-2.5 text-sm"
               />
             )}
+            {mode === 'register' && <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="رقم الموبايل المصري (01...)" className="w-full border border-[#D9AD7C]/60 bg-[#F6EBDD]/30 px-3 py-2.5 text-sm tabular-nums" />}
             <input
               type="password"
-              required
+              required={mode === 'login' || mode === 'register' || mode === 'recovery'}
+              hidden={mode === 'reset'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === 'reset' ? 'كلمة المرور الجديدة (8 أحرف وأرقام)' : 'كلمة المرور'}
+              placeholder="كلمة المرور"
               className="w-full border border-[#D9AD7C]/60 bg-[#F6EBDD]/30 px-3 py-2.5 text-sm"
             />
             <button
@@ -411,13 +426,13 @@ export const CustomerAccountPage: React.FC<{ initialTab?: 'profile' | 'orders' |
               disabled={busy}
               className="w-full bg-[#581526] text-[#FFF9F1] py-2.5 text-sm font-medium hover:bg-[#3E1020]"
             >
-              {busy ? 'يرجى الانتظار...' : mode === 'register' ? 'إنشاء الحساب' : mode === 'reset' ? 'تحديث كلمة المرور' : 'دخول'}
+              {busy ? 'يرجى الانتظار...' : mode === 'register' ? 'إنشاء الحساب' : mode === 'reset' ? 'إرسال رابط الاستعادة' : mode === 'recovery' ? 'تحديث كلمة المرور' : 'دخول'}
             </button>
           </form>
 
           <div className="text-center text-xs text-[#6C4B55]">
             <button type="button" onClick={() => setMode(mode === 'reset' ? 'login' : 'reset')} className="hover:text-[#581526] underline">
-              {mode === 'reset' ? 'العودة لتسجيل الدخول' : 'نسيتِ كلمة المرور؟'}
+              {mode === 'reset' ? 'العودة لتسجيل الدخول' : mode === 'recovery' ? 'يمكنكِ تسجيل الدخول بعد تحديث كلمة المرور' : 'نسيتِ كلمة المرور؟'}
             </button>
           </div>
         </div>
