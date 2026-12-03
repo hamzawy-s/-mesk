@@ -24,7 +24,7 @@ The database foundation and public catalog reads are connected, but the producti
 ## Incomplete checks and workflows
 
 - `bun pm scan` was attempted but could not run because no Bun security scanner is configured.
-- Semgrep, CodeQL CLI, OSV-Scanner, Gitleaks, Trivy, and OWASP ZAP were not run locally. A CI workflow was added for future CodeQL, Semgrep, OSV, Gitleaks, and Trivy execution; those results do not exist yet.
+- Local scanner CLIs were not installed or run. Semgrep, CodeQL, OSV-Scanner, and Gitleaks ran in GitHub Actions; Trivy ran but did not scan supported vulnerability/misconfiguration inputs. OWASP ZAP was not run.
 - No isolated staging target or synthetic customer/admin accounts were available. DAST, two-customer IDOR checks, role-level admin authorization checks, storage-upload tests, and concurrent-stock tests were not run.
 - Customer Auth, admin role sessions, customer address/cart persistence, order creation and tracking, inventory writes, admin CRUD, coupon validation, and storage upload operations remain unimplemented against Supabase.
 - No payment was confirmed. The database function is role-gated and rejects anon calls, but its authorized-admin path was not exercised.
